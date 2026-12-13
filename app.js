@@ -39,16 +39,15 @@
     return node;
   }
   function profileText(tag, className, text) {
-    const node = element(tag, className);
-    const supervisor = data.profile.supervisor;
-    if (!supervisor?.name || !validURL(supervisor.url)) {
-      node.textContent = text;
-      return node;
-    }
-    text.split(supervisor.name).forEach((part, index) => {
-      if (index) node.append(link(supervisor.name, supervisor.url, "inline-link"));
-      node.append(document.createTextNode(part));
+    const [before, after] = text.split("{supervisors}");
+    const node = element(tag, className, before);
+    if (after === undefined) return node;
+    const supervisors = data.profile.supervisors;
+    supervisors.forEach(({ name, url }, index) => {
+      if (index) node.append(index === supervisors.length - 1 ? " and " : ", ");
+      node.append(validURL(url) ? link(name, url, "inline-link") : name);
     });
+    node.append(after);
     return node;
   }
   function resourceLink(label, href, iconName) {

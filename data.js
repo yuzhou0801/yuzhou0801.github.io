@@ -1,10 +1,10 @@
 // 个人资料、教育经历、News 和 Publications 都在这里维护。
 // 照片可填 ./assets/profile.jpg；链接填完整 URL。日期支持 YYYY-MM 或 YYYY-MM-DD。
-// News 按最新在前显示：论文接收月份据项目 README（2026-08），获奖月份据用户提供的 X 公告（2026-03）。
+// News 按时间倒序显示。AAAI 2027 的录用月份取自大会公布的通知日期。
 // 论文标题、作者顺序及会议信息已按 ACL Anthology 核对。
 window.SITE_DATA = {
   "template": false,
-  "updated": "October 2026",
+  "updated": "December 2026",
   "profile": {
     "name": "Yu Zhou",
     "initials": "YZ",
@@ -12,14 +12,14 @@ window.SITE_DATA = {
     "institution": "Heriot-Watt University",
     "department": "Heriot-Watt University",
     "location": "Edinburgh, UK",
-    "supervisor": {
-      "name": "Oliver Lemon",
-      "url": "https://sites.google.com/site/olemon/"
-    },
+    "supervisors": [
+      { "name": "Oliver Lemon", "url": "https://sites.google.com/site/olemon/" },
+      { "name": "Wei Pang", "url": "https://pangwei.eu.org/" }
+    ],
     "photo": "./assets/profile.jpg",
     "photoAlt": "A ginger cat wearing headphones at a computer",
     "bio": [
-      "I am a PhD student in Computer Science at Heriot-Watt University, supervised by Oliver Lemon. My research interests include natural language processing, robot safety, and multi-agent systems.",
+      "I am a PhD student in Computer Science at Heriot-Watt University, supervised by {supervisors}. My research interests include natural language processing, robot safety, and multi-agent systems.",
       "I received my Msc in Environmental Data Science and Machine Learning from Imperial College London in 2026. Previously, I completed undergraduate degrees in Computer Science and Technology at Ocean University of China and Robotics at Heriot-Watt University in 2025."
     ],
     "interests": [
@@ -39,7 +39,7 @@ window.SITE_DATA = {
       "institution": "Heriot-Watt University",
       "degree": "PhD in Computer Science",
       "period": "2026 — Present",
-      "detail": "Supervisor: Oliver Lemon"
+      "detail": "Supervisors: {supervisors}"
     },
     {
       "institution": "Imperial College London",
@@ -61,6 +61,12 @@ window.SITE_DATA = {
     }
   ],
   "news": [
+    {
+      "date": "2026-11",
+      "type": "paper",
+      "text": "Our paper 0xReviewer has been accepted to AAAI 2027!",
+      "url": null
+    },
     {
       "date": "2026-08",
       "type": "paper",
